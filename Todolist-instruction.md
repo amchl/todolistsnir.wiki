@@ -308,7 +308,7 @@ L'une des solutions dans notre cas est de <u>filtrer</u> la liste existante en g
 
 removeTask(task: string) {
     // On réassigne todolist
-    // On filtre sur l'objet de la liste
+    // On filtre la liste sur l'objet de la liste
     // différent de task donné en paramètre
     this.todolist = this.todolist.filter(obj => obj !== task);
     // On peut regarder et vérifier que l'élement ne soit plus présent
@@ -319,7 +319,7 @@ removeTask(task: string) {
 </details>
 <br>
 
-Maintenant on va modifier notre rendu pour pouvoir effectuer cette action.
+Maintenant on va modifier notre rendu dans _app.component.html_ pour pouvoir effectuer cette action.
 Pour <u>chacune</u> des tâches dans notre _todolist_, on souhaite y associer un bouton qui nous permet de déclencher un événement dans lequel on va appeler la fonction précedemment écrite pour supprimer une tâche :
 
 <details>
@@ -340,20 +340,36 @@ Pour <u>chacune</u> des tâches dans notre _todolist_, on souhaite y associer un
 </details>
 <br>
 
+On est maintenant capable de supprimer des éléments de la liste !
+
 ### 4. Add task object and update previous code
 
 ### 5. Set task to done on click
+
+### 6. Set style
 
 ## Bonus
 
 ### 1. Improve design
 
-Essayez d'améliorer de le style de votre todolist avec [bootstrap](https://getbootstrap.com/docs/4.0/getting-started/introduction/) ou directement en ajoutant le style sur les éléments html et/ou fichier scss !
+Essayez d'améliorer de le style de votre _todolist_ avec [bootstrap](https://getbootstrap.com/docs/4.0/getting-started/introduction/) ou directement en ajoutant le style sur les éléments html et/ou fichier scss !
 
 ### 2. Add title to task
 
 Ajouter un titre à chaque tâche :
 
+<details>
+  <summary><b>Aide</b></summary>
+
 1. Mettre à jour la classe `Task` pour lui ajouter une proprieté `title`.
 2. Mettre à jour le component pour ajouter `title` en paramètre.
 3. Mettre à jour la vue pour afficher `title`.
+
+</details>
+<br>
+
+<details>
+  <summary><b>Solution</b></summary>
+  
+</details>
+<br>
