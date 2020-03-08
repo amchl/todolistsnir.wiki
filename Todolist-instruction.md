@@ -101,7 +101,7 @@ Pour ce faire, nous allons procéder à quelques changements dans le code...
 
 Commençons par créer le rendu qui va nous permettre d'ajouter un élément à la liste. Dans _app.component.html_ :
 
-On crée de nouveau un conteneur générique:
+On crée de nouveau un conteneur générique, une `<div>`:
 
 <details>
   <summary><b>Solution</b></summary>
@@ -124,6 +124,10 @@ Pour ajouter une tâche, nous allons avoir besoin de deux choses :
 
 On commence par le champ de saisie, qui est l'élément [_input_](https://developer.mozilla.org/fr/docs/Web/HTML/Element/input) en html :
 
+> :information_source: l'attribut **type** permet de préciser quel type d'input on souhaite afficher. Par exemple, si on met `type="password"`, alors cela affichera des '***' au lieu de la donnée saisie.
+
+> :information_source: l'attribut **placeholder** permet d'afficher une valeur dans le champ tant qu'aucune valeur n'a été saisie. dans le code ci-dessus par exemple, tant que le champ sera _vide_(aucune donnée saisie), il sera affiché '_Task_'.
+
 <details>
   <summary><b>Solution</b></summary>
 
@@ -139,15 +143,15 @@ On commence par le champ de saisie, qui est l'élément [_input_](https://develo
 </details>
 <br>
 
-> :information_source: l'attribut **type** permet de préciser quel type d'input on souhaite afficher. Par exemple, si on met `type="password"`, alors cela affichera des '***' au lieu de la donnée saisie.
-
-> :information_source: l'attribut **placeholder** permet d'afficher une valeur dans le champ tant qu'aucune valeur n'a été saisie. dans le code ci-dessus par exemple, tant que le champ sera _vide_(aucune donnée saisie), il sera affiché '_Task_'.
-
 Un champ de saisie est maintenant affiché sur notre page !
 
 On va ajouter un boutton pour l'ajout de la tâche dans la _todolist_.
 il existe aussi un élément html pour ça, il s'agit de [button](https://developer.mozilla.org/fr/docs/Web/HTML/Element/button).
 Il va nous permettre un controle interactif sur nos autres éléments html :
+
+> :information_source: Ce qui est écrit entre les balises `<button>` sera affiché en tant que libellé du bouton.
+
+> :information_source: Comme pour les autres éléments HTML, `<button>` possède une liste d'attributs possibles. Ici on va utiliser le `type="button"` car notre bouton n'est pas associé à un [formulaire html](https://developer.mozilla.org/fr/docs/Web/HTML/Element/form).
 
 <details>
   <summary><b>Solution</b></summary>
@@ -164,10 +168,6 @@ Il va nous permettre un controle interactif sur nos autres éléments html :
 
 </details>
 <br>
-
-Comme vous pouvez le remarquez, Ce qui est marqué entre les balises _button_ sera affiché sur la page en tant que libellé du bouton.
-
-> :information_source: Comme pour les autres éléments HTML, `<button>` possède une liste d'attributs possibles. Ici on utilise `type="button"` car notre bouton n'est pas associé à un [formulaire html](https://developer.mozilla.org/fr/docs/Web/HTML/Element/form).
 
 Maintenant, il va falloir faire passer la donnée saisie dans notre rendu _app.component.html_ à notre _app.component.ts_ afin d'ajouter la tâche dans la _todolist_. Pour cela on va utiliser [Template reference variables](https://angular.io/guide/template-syntax#ref-vars). Il s'agit de déclarer une variable qui va faire référence à l'élément DOM dans notre rendu. Cela va nous permettre d'accéder à la valeur contenu dans l'élément `<input>` !
 
@@ -191,9 +191,11 @@ On rajoute donc la référence :
 </details>
 <br>
 
-Maintenant, nous avons besoin de déclencher un _événement_ pour récupérer la donnée contenu dans `<input>`. Pour récupérer l'événément on va utiliser ce que l'on appelle un [Event binding](https://angular.io/guide/template-syntax#event-binding). On _catch_ un événement directement sur un élément HTML.
+Nous avons besoin de déclencher un _événement_ pour récupérer la donnée contenu dans `<input>`. Pour récupérer l'événément on va utiliser ce que l'on appelle un [Event binding](https://angular.io/guide/template-syntax#event-binding). On _catch_ un événement directement sur un élément HTML.
 L'événement qui nous intéresse est un _'clique'_ sur le bouton pour ajouter une tâche.
 Pour ajouter la tâche durant l'événement, nous allons donc appeler la fonction `addTask()` de notre _app.component.ts_ durant l'événement _clique_ sur le bouton :
+
+> :information_source: Prêtez bien attention à [cette exemple](https://angular.io/guide/template-syntax#target-event) pour déclencher l'événement `click`.
 
 <details>
   <summary><b>Solution</b></summary>
@@ -211,11 +213,14 @@ Pour ajouter la tâche durant l'événement, nous allons donc appeler la fonctio
 </details>
 <br>
 
-
 Mais actuellement il n'y a aucun code dans la fonction `addTask()`, alors rien ne se passe ! On va donc rajouter la _valeur de input_ en paramètre de la fonction pour la récupérer :
 
-> :information_source: Si vous voulez vous assurez que votre _binding_ a correctement été fait entre vos deux fichiers, vous pouvez rajouter un `console.log(...)` dans votre fonction pour visualiser ce que vous voulez. Par exemple la valeur d'un paramètre...
-Dans votre navigateur ouvrez la console en appuyant sur `F12` et sélectionner l'onglet `console`.
+> :information_source: Soyez attentif à l'exemple donné dans [cette partie de la documentation](https://angular.io/guide/template-syntax#template-reference-variables-var) pour passer la **valeur** du champ `<input>`
+
+> :information_source: Si vous voulez vous assurez que votre _binding_ a correctement été fait entre vos deux fichiers, vous pouvez rajouter un `console.log(...)` ([documentation pour console](https://developer.mozilla.org/fr/docs/Web/API/Console/log)) dans votre fonction pour visualiser ce que vous voulez. Par exemple la valeur d'un paramètre...
+
+
+> :information_source: Dans votre navigateur, ouvrez la console en appuyant sur `F12` et sélectionnez l'onglet `console`.
 
 <details>
   <summary><b>Solution</b></summary>
@@ -223,8 +228,11 @@ Dans votre navigateur ouvrez la console en appuyant sur `F12` et sélectionner l
 * _app.component.ts_ :
 
     ```typescript
-    addTodo(task: string) {
-        console.log('my task : ', task);
+    addTodo(taskValue: string) {
+        // 'my task : ' est une simple chaine de caractère 
+        // pour s'y retrouver plus facilement dans 
+        // la console en cas de multiple logs.
+        console.log('my task : ', taskValue);
         // ...
     }
     ```
@@ -258,10 +266,10 @@ Maintenant que nous passons `task.value` a notre _app.component.ts_, nous pouvon
 ```typescript
 todolist = [];
 
-addTodo(task: string) {
-    console.log('my task : ', task);
+addTodo(taskValue: string) {
+    console.log('my task : ', taskValue);
     // Reach todolist property with this operator
-    this.todolist.push(task);
+    this.todolist.push(taskValue);
     // Visualize todolist
     console.log('my todolist : ', this.todolist);
     // ...
@@ -272,6 +280,8 @@ addTodo(task: string) {
 <br>
 
 :tada: Voilà ! On arrive maintenant à ajouter dynamiquement des éléments dans notre _todolist_. Reste une dernière étape ! Comme vous avez pu le remarquer, la valeur dans le champ _Task_ ne se réinitialise pas, même après l'ajout de la donnée dans la liste. Il faut mettre à jour sa valeur. Pour cela on va remettre la valeur à vide de `#task`, durant l'événément de _clique_ :
+
+> :information_source: Durant un événement, on a la possibilité de déclencher plusieurs appels, soit à des fonctions, soit des variables... 
 
 <details>
   <summary><b>Solution</b></summary>
@@ -298,15 +308,15 @@ Maintenant que nous sommes capable de rajouter des tâches dans notre _todolist_
 Vous avez pu remarquer, si vous avez jeté un oeil à la documentation concernant les `Array`, qu'il n'existe pas de fonction, rattaché aux listes en javascript, qui permet de supprimer directement un élément de celle-ci. Il existe plusieurs manières de supprimer un élément d'une liste, nous allons devoir faire preuve d'innovation !
 L'une des solutions dans notre cas est de <u>filtrer</u> la liste existante en gardant que les éléments différents d'un élément donner en paramètre :
 
+> :information_source: On va utiliser la fonction `filter`([doc](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Array/filter)) dans `removeTask(...)` pour chercher la *task* que l'on souhaite retirer de la liste.
+> 
 <details>
   <summary><b>Solution</b></summary>
-
-> :information_source: On utilise la fonction `filter` pour chercher la task que l'on souhaite retirer de la liste.
 
 ```typescript
 //...
 
-removeTask(task: string) {
+removetask(task: string) {
     // On réassigne todolist
     // On filtre la liste sur l'objet de la liste
     // différent de task donné en paramètre
@@ -329,10 +339,10 @@ Pour <u>chacune</u> des tâches dans notre _todolist_, on souhaite y associer un
 <!-- 
   Display todolist...
 -->
-<div *ngFor="let todo of todolist">
+<div *ngFor="let task of todolist">
     <div>
-        {{todo}}
-        <button (click)="removeTask(todo)">Remove</button>
+        {{task}}
+        <button (click)="removeTask(task)">Remove</button>
     </div>
 </div>
 ```
@@ -344,17 +354,13 @@ On est maintenant capable de supprimer des éléments de la liste !
 
 ### 4. Add task object and update previous code
 
-### 5. Set task to done on click
+On va aborder une partie plus complexe, c'e
 
-### 6. Set style
+### 5. Set task to done on click
 
 ## Bonus
 
-### 1. Improve design
-
-Essayez d'améliorer de le style de votre _todolist_ avec [bootstrap](https://getbootstrap.com/docs/4.0/getting-started/introduction/) ou directement en ajoutant le style sur les éléments html et/ou fichier scss !
-
-### 2. Add title to task
+### 1. Add title to task
 
 Ajouter un titre à chaque tâche :
 
@@ -373,3 +379,7 @@ Ajouter un titre à chaque tâche :
   
 </details>
 <br>
+
+### 2. Improve design
+
+Essayez d'améliorer de le style de votre _todolist_ avec [bootstrap](https://getbootstrap.com/docs/4.0/getting-started/introduction/) ou directement en ajoutant le [style](https://developer.mozilla.org/fr/docs/Web/HTML/Element/style) sur les éléments html et/ou fichier scss !
